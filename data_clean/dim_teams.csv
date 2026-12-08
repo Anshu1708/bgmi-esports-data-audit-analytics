@@ -1,0 +1,21 @@
+team_id,team_name,team_tag,region,status
+TM01,Team SouL,SOUL,West,Active
+TM02,GodLike Esports,GODL,West,Active
+TM03,K9 Esports,K9,North,Active
+TM04,Orangutan,OG,West,Active
+TM05,Gods Reign,GR,South,Active
+TM06,Team XSpark,TX,North,Active
+TM07,Revenant XSpark,RNTX,West,Active
+TM08,Team 8Bit,8BIT,West,Active
+TM09,Blind Esports,BLD,South,Active
+TM10,Carnival Gaming,CG,North,Active
+TM11,Global Esports,GE,West,Active
+TM12,Medal Esports,MDL,North,Active
+TM13,Entity Gaming,ENT,West,Active
+TM14,Vasista Esports,VST,South,Active
+TM15,Gods Omen,GO,North,Active
+TM16,Phoenix Esports,PHX,East,Active
+TM17,Nebula Esports,NBE,East,Active
+TM18,IIT Bombay Squad,IITB,West,Campus
+TM19,G.B. Pant DSEU,GBP,North,Campus
+TM20,Apex Challengers,APX,South,Emerging

@@ -1,0 +1,9 @@
+tournament_id,tournament_name,tier,circuit_type,start_date,end_date,prize_pool_inr,total_registered_teams,finals_teams
+TRN01,BGIS 2025,Official S-Tier,Pro,2025-03-10,2025-04-27,20000000,1024,16
+TRN02,BMPS 2025,Official S-Tier,Pro,2025-08-14,2025-09-28,20000000,128,16
+TRN03,BMSD 2025,Official A-Tier,Pro,2025-11-05,2025-11-23,10000000,64,16
+TRN04,BGIS 2026,Official S-Tier,Pro,2026-02-15,2026-04-12,25000000,1080,16
+TRN05,BMPS 2026,Official S-Tier,Pro,2026-06-20,2026-08-02,20000000,128,16
+TRN06,KIE CCT 2026,Campus,Grassroots,2026-09-05,2026-10-18,500000,128,16
+TRN07,Gully Wars 2026,Grassroots,Open,2026-10-25,2026-11-29,1000000,1024,16
+TRN08,Rising Star Inv 2026,Rising Star,Talent,2026-10-30,2026-11-10,500000,64,16

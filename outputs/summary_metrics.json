@@ -1,0 +1,31 @@
+{
+  "audit": {
+    "raw_team_result_rows": 132,
+    "clean_team_result_rows": 128,
+    "duplicate_records_removed": 4,
+    "team_spelling_variants_normalized": 81,
+    "kpi_total_points_bugs_fixed": 22,
+    "missing_player_roles_backfilled": 22,
+    "non_iso_date_strings_standardized": 12,
+    "missing_prize_pools_restored": 1,
+    "player_match_stat_rows": 1536
+  },
+  "top_ranked_team": {
+    "team_name": "Team SouL",
+    "decayed_global_points": 1050.7,
+    "raw_overall_points": 1632,
+    "finish_share_pct": 51.0
+  },
+  "top_consistent_player": {
+    "player_ign": "SOUL_Player2",
+    "role": "Assaulter",
+    "finishes_per_match": 2.06,
+    "zero_elim_rate_pct": 29.2
+  },
+  "grassroots_funnel": {
+    "total_tournaments": 8,
+    "total_registered_entrants": 3640,
+    "total_grand_finals_slots": 128,
+    "overall_finals_qualification_pct": 3.52
+  }
+}

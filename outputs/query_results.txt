@@ -1,0 +1,57 @@
+=== QUERY 1 ===
+ kie_rank       team_name team_tag  grand_finals_played  total_wwcd  total_finish_points  total_position_points  raw_overall_points  decayed_global_points  finish_share_pct
+        1       Team SouL     SOUL                    8          28                  832                    800                1632                 1050.7              51.0
+        2 GodLike Esports     GODL                    8          26                  731                    718                1449                  969.2              50.4
+        3       Orangutan       OG                    8          29                  709                    753                1462                  955.7              48.5
+        4      K9 Esports       K9                    8          25                  737                    671                1408                  906.0              52.3
+        5      Gods Reign       GR                    8          25                  648                    651                1299                  860.0              49.9
+        6     Team XSpark       TX                    8          27                  616                    648                1264                  826.1              48.7
+        7       Team 8Bit     8BIT                    8          22                  610                    598                1208                  704.3              50.5
+        8 Revenant XSpark     RNTX                    8          16                  503                    487                 990                  688.8              50.8
+        9  Global Esports       GE                    8          21                  495                    483                 978                  679.9              50.6
+       10   Entity Gaming      ENT                    8          18                  368                    408                 776                  571.9              47.4
+       11   Medal Esports      MDL                    8          16                  432                    409                 841                  530.2              51.4
+       12 Carnival Gaming       CG                    8          17                  459                    439                 898                  522.7              51.1
+       13 Vasista Esports      VST                    8          16                  292                    304                 596                  409.6              49.0
+       14   Blind Esports      BLD                    8          14                  394                    365                 759                  401.1              51.9
+       15       Gods Omen       GO                    8          10                  275                    244                 519                  350.0              53.0
+
+=== QUERY 2 ===
+           tier  tournaments_count  total_entrants  grand_finals_slots  finals_qualification_rate_pct  total_prize_lakhs_inr
+Official S-Tier                  4            2360                  64                           2.71                  850.0
+     Grassroots                  1            1024                  16                           1.56                   10.0
+         Campus                  1             128                  16                          12.50                    5.0
+    Rising Star                  1              64                  16                          25.00                    5.0
+Official A-Tier                  1              64                  16                          25.00                  100.0
+
+=== QUERY 3 ===
+ efficiency_rank   player_ign team_tag      role  matches_played  total_finishes  finishes_per_match  avg_damage_per_match  zero_elim_rate_pct  five_plus_elim_rate_pct  mvp_awards
+               1 SOUL_Player2     SOUL Assaulter             120             247                2.06                 447.4                29.2                      6.7           0
+               2   CG_Player2       CG Assaulter             120             238                1.98                 447.0                24.2                      6.7           1
+               3  MDL_Player2      MDL Assaulter             120             226                1.88                 420.3                13.3                     10.8           1
+               4 8BIT_Player2     8BIT Assaulter             120             221                1.84                 418.7                16.7                      6.7           0
+               5  PHX_Player2      PHX Assaulter             120             220                1.83                 412.9                25.0                      7.5           2
+               6   GR_Player2       GR Assaulter             120             219                1.82                 412.5                21.7                     11.7           0
+               7   GO_Player2       GO Assaulter             120             219                1.82                 394.2                24.2                      5.0           1
+               8  VST_Player2      VST Assaulter             120             217                1.81                 403.2                20.8                      7.5           1
+               9   TX_Player2       TX Assaulter             120             216                1.80                 395.9                21.7                     11.7           0
+              10   GE_Player2       GE Assaulter             120             212                1.77                 401.2                22.5                      7.5           1
+              11 GODL_Player2     GODL Assaulter             120             213                1.77                 404.3                29.2                     11.7           0
+              12 RNTX_Player2     RNTX Assaulter             120             210                1.75                 398.5                25.0                      2.5           0
+              13  ENT_Player2      ENT Assaulter             120             208                1.73                 402.7                23.3                      7.5           0
+              14 GODL_Player4     GODL      Flex             120             197                1.64                 384.7                30.8                      8.3           1
+              15   K9_Player2       K9 Assaulter             120             196                1.63                 373.0                24.2                      9.2           0
+
+=== QUERY 4 ===
+map_name  player_match_appearances  avg_finishes_per_player_match  avg_damage  avg_survival_mins
+   Rondo                      2560                           1.56       358.2              18.50
+ Erangel                      2560                           1.47       342.4              18.45
+ Miramar                      2560                           1.32       314.1              18.28
+
+=== QUERY 5 ===
+     role  player_count  rising_star_athletes  avg_finishes_per_match  avg_damage_per_match  avg_survival_mins
+Assaulter            16                     4                    1.79                 403.2              17.37
+     Flex             9                     0                    1.52                 351.5              17.40
+   Sniper             7                     0                    1.48                 344.6              17.27
+      IGL            16                     0                    1.26                 303.0              19.44
+  Support            16                     0                    1.24                 298.2              19.48
