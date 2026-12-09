@@ -1,101 +1,101 @@
 table __Measures
-	lineageTag: bcc3c6b1-6b72-4752-a317-3016b6d1fb63
+	lineageTag: ead0e51e-8011-42db-b522-46af217ccdd7
 
 	measure 'KIE Decayed Global Points' = SUM(fact_team_tournament_results[decayed_global_points])
 		formatString: #,##0.0
-		lineageTag: 6a1e5889-2a23-4f14-9235-ff4b451fa39b
+		lineageTag: dc4b85f7-abb0-4b66-91eb-5947f19df6cd
 
 	measure 'Total Overall Points' = SUM(fact_team_tournament_results[position_points]) + SUM(fact_team_tournament_results[finish_points])
 		formatString: #,##0
-		lineageTag: 4f2d25ec-e0c7-4acd-8d15-b86927a37f0a
+		lineageTag: ea00cc59-4518-4a60-86f8-29e26c75672c
 
 	measure 'Total Finish Points' = SUM(fact_team_tournament_results[finish_points])
 		formatString: #,##0
-		lineageTag: aa155f43-bc4b-40cb-957f-d458fd6bd2bc
+		lineageTag: 58aa16c7-3e67-4a91-9bfd-85ddb4d5ddc3
 
 	measure 'Total Position Points' = SUM(fact_team_tournament_results[position_points])
 		formatString: #,##0
-		lineageTag: 009b413b-fb24-41e2-aacd-975b5fdab4bd
+		lineageTag: 12cbf0d2-e8a2-433e-a86a-19e98bd5531a
 
 	measure 'Finish Points Share %' = DIVIDE([Total Finish Points], [Total Overall Points], 0)
 		formatString: 0.0%
-		lineageTag: d799863f-b314-4a48-982b-e9123d107dc1
+		lineageTag: 4f77b225-f9a4-4437-89d3-7fb4128c6673
 
 	measure 'Total WWCD' = SUM(fact_team_tournament_results[wwcd])
 		formatString: #,##0
-		lineageTag: 49dd47d5-9985-4d73-9278-d9b45325c834
+		lineageTag: 48faf5db-8060-47a6-82b6-56c1849b8fa0
 
 	measure 'Total Prize Pool (Lakhs)' = DIVIDE(SUM(dim_tournaments[prize_pool_inr]), 100000, 0)
-		formatString: "₹"#,##0.0"L"
-		lineageTag: ef8ec9b6-95b5-4ab7-b323-246195bf3fb0
+		formatString: ₹#,##0.0\L
+		lineageTag: 471cea70-e005-49f7-b1ae-1dc56453777b
 
 	measure 'Total Teams' = COUNTROWS(dim_teams)
 		formatString: 0
-		lineageTag: 49fd040f-81f4-47ef-b375-c6b0a38e020b
+		lineageTag: 46c74991-6521-42fd-9b3f-4d9a56b3114f
 
 	measure 'Total Players' = COUNTROWS(dim_players)
 		formatString: 0
-		lineageTag: 677f5eec-0cba-4f8c-b9ca-0be41c3ea918
+		lineageTag: c685b89d-f02b-432b-99be-bdd032973dfd
 
 	measure 'Total Finishes' = SUM(fact_player_match_stats[finishes])
 		formatString: #,##0
-		lineageTag: eedb5307-ae47-4c22-a64e-bd0cafba2655
+		lineageTag: 79a31ac9-9955-4ea6-8fec-f65e2a904050
 
 	measure 'Player Matches' = SUM(fact_player_match_stats[matches_played])
 		formatString: #,##0
-		lineageTag: fc1b0d5f-4db5-487d-882d-141aaff39b2b
+		lineageTag: 36688403-8f8b-4d65-8b2c-1089836f7e1c
 
 	measure 'Finishes Per Match' = DIVIDE([Total Finishes], [Player Matches], 0)
 		formatString: 0.00
-		lineageTag: 48a2dbab-ab26-4f89-a017-07bdfc6b8e48
+		lineageTag: 3621baad-5949-4b72-942d-b5caa57b7145
 
 	measure 'Avg Damage Per Match' = DIVIDE(SUM(fact_player_match_stats[damage]), [Player Matches], 0)
 		formatString: #,##0.0
-		lineageTag: e41f24c9-4479-4747-8981-2bec4640d348
+		lineageTag: 96a8a0ed-d07e-465e-a0a6-7f65af77768d
 
 	measure 'Zero Elim Rate %' = DIVIDE(SUM(fact_player_match_stats[zero_elim_matches]), [Player Matches], 0)
 		formatString: 0.0%
-		lineageTag: a9164830-8efd-4580-ba88-768a959df79b
+		lineageTag: 0d6943b6-1387-423c-80a1-2a477547d2b8
 
 	measure 'Five Plus Elim Rate %' = DIVIDE(SUM(fact_player_match_stats[five_plus_elim_matches]), [Player Matches], 0)
 		formatString: 0.0%
-		lineageTag: ca1929bf-2c08-4707-a1a1-8f3bf2929439
+		lineageTag: 741165b6-ff4a-49d5-a844-57d07f68ce64
 
 	measure 'Avg Survival Mins' = DIVIDE(SUM(fact_player_match_stats[survival_minutes]), [Player Matches], 0)
 		formatString: 0.0
-		lineageTag: 2e1e77b0-f05f-4258-9349-89df08be0e2f
+		lineageTag: 035b1376-c9f7-4897-ab62-19a8ad4bc111
 
 	measure 'Total Tournaments' = COUNTROWS(dim_tournaments)
 		formatString: 0
-		lineageTag: dea04dfb-aa73-475c-b4c1-b6b453cb6f1f
+		lineageTag: 40f73ba7-9dba-4649-b509-848c848fd852
 
 	measure 'Total Entrants' = SUM(dim_tournaments[total_registered_teams])
 		formatString: #,##0
-		lineageTag: 261de71d-239b-4f27-a74d-e7a2f520786b
+		lineageTag: 45c5e49b-eab1-48a1-910f-c5c0f528e25d
 
 	measure 'Grand Finals Slots' = SUM(dim_tournaments[finals_teams])
 		formatString: #,##0
-		lineageTag: b3606201-6d0c-4baf-8878-dea408f4bec3
+		lineageTag: b13bb1fd-805a-4a35-a935-64528d1e8a67
 
 	measure 'Finals Qualification Rate %' = DIVIDE([Grand Finals Slots], [Total Entrants], 0)
 		formatString: 0.00%
-		lineageTag: c2d5fc60-d92b-43f8-85b0-4230af9a0a97
+		lineageTag: 378e416d-424b-4bfa-b8f8-9cda95f40440
 
 	measure 'Rising Star Players' = CALCULATE(COUNTROWS(dim_players), dim_players[is_rising_star] = 1)
 		formatString: 0
-		lineageTag: 6de3cd61-9370-4782-9eb6-7e00131de332
+		lineageTag: 441fff73-bfb0-4778-97eb-2f1a09430d59
 
 	measure 'Clean Team Result Rows' = COUNTROWS(fact_team_tournament_results)
 		formatString: #,##0
-		lineageTag: 3ac57672-c1c5-40d3-a644-8d2275c1adc3
+		lineageTag: f4df0fa6-3c35-41ea-932d-bbff24688af8
 
 	measure 'Clean Match Stat Rows' = COUNTROWS(fact_player_match_stats)
 		formatString: #,##0
-		lineageTag: 79f489d1-901d-4671-955a-72c23c7e14df
+		lineageTag: 7715fbc3-ee2f-4604-a6f0-8adec5fa71a0
 
 	column Value
 		isHidden
-		lineageTag: 43cca8d6-887b-4a60-8018-7c94415ab184
+		lineageTag: c1dab06a-0684-4281-aa52-d22376295d8d
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Value]

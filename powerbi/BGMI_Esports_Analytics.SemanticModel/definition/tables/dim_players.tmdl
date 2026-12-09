@@ -1,34 +1,34 @@
 table dim_players
-	lineageTag: 1e180d8f-5af4-486c-b1d7-678ca91eafa6
+	lineageTag: 2d78ab10-d842-46b7-b1e4-04be3ef84faa
 
 	column player_id
 		dataType: string
-		lineageTag: 15b9e594-4fdc-4ee2-8f33-24aa27772639
+		lineageTag: 09664fa1-1f03-4b92-838c-20572c1e7008
 		summarizeBy: none
 		sourceColumn: player_id
 
 	column player_ign
 		dataType: string
-		lineageTag: e874c217-c9c4-4ad6-ad9e-79537b05c831
+		lineageTag: 9175cc0b-8928-4d4f-beba-5ec6217d16a9
 		summarizeBy: none
 		sourceColumn: player_ign
 
 	column team_id
 		dataType: string
-		lineageTag: 12e57f46-7123-4e67-93eb-9613196d25c5
+		lineageTag: 72a1e0d2-506f-469a-8253-c3e0b00c4be3
 		summarizeBy: none
 		sourceColumn: team_id
 
 	column role
 		dataType: string
-		lineageTag: ea15ec15-9a5b-4993-900d-91d1e6a60d89
+		lineageTag: 783acacf-251c-4f05-bb12-8f009ef2b1a5
 		summarizeBy: none
 		sourceColumn: role
 
 	column is_rising_star
 		dataType: int64
 		formatString: 0
-		lineageTag: adc661e4-8f3a-416f-bbb2-b9c8f8ad2fd7
+		lineageTag: 01285c70-608a-44da-9189-2aae8f6f66eb
 		summarizeBy: none
 		sourceColumn: is_rising_star
 

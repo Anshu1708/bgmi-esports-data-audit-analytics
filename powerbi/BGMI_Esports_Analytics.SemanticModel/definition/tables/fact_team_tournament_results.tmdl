@@ -1,97 +1,97 @@
 table fact_team_tournament_results
-	lineageTag: 264b30eb-b562-4218-ae0e-56c88a63090c
+	lineageTag: f957008d-01b5-4419-8cca-2990fedd2dee
 
 	column record_id
 		dataType: string
-		lineageTag: 08c625ca-9767-4a86-a001-89b93b54d866
+		lineageTag: 384b1c69-c0c4-4451-8813-ba37070b08fc
 		summarizeBy: none
 		sourceColumn: record_id
 
 	column tournament_id
 		dataType: string
-		lineageTag: 279e10fd-a439-4ee0-95fd-ee7bf9bbc16d
+		lineageTag: 6f6baeb4-e96a-4d99-bdff-7511688f79c0
 		summarizeBy: none
 		sourceColumn: tournament_id
 
 	column team_id
 		dataType: string
-		lineageTag: edada9ec-1f9b-45ad-9bc1-5829941161f5
+		lineageTag: 1d77c0d0-d957-4559-b18d-1da1b69302f8
 		summarizeBy: none
 		sourceColumn: team_id
 
 	column stage
 		dataType: string
-		lineageTag: efcee6cf-96f9-4b7b-8988-a49a9e83b75a
+		lineageTag: d9287709-a5e1-4e12-834c-df50e7d7c954
 		summarizeBy: none
 		sourceColumn: stage
 
 	column matches_played
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 3c428843-172b-4742-ade2-b2485c152b04
+		lineageTag: bb4cd82e-2342-4b25-977e-f75d0b2bc567
 		summarizeBy: sum
 		sourceColumn: matches_played
 
 	column wwcd
 		dataType: int64
 		formatString: #,##0
-		lineageTag: cf302e48-24fd-45b1-bf37-677f4bae3631
+		lineageTag: b7f9568a-567c-436e-82cc-87ac49152b64
 		summarizeBy: sum
 		sourceColumn: wwcd
 
 	column position_points
 		dataType: int64
 		formatString: #,##0
-		lineageTag: d8af4db5-b861-4fb6-9172-eaca99152eef
+		lineageTag: 8354cb8f-57c8-44d1-8e86-89abbb6d42fe
 		summarizeBy: sum
 		sourceColumn: position_points
 
 	column finish_points
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 6f4abd4e-7e2b-4e06-93bf-2f2a5ef493f6
+		lineageTag: 955b29d1-44a3-4f1b-b49d-8c2c3d5cc0ea
 		summarizeBy: sum
 		sourceColumn: finish_points
 
 	column total_points
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 58f3ae6e-9a36-4caf-97f1-fce1d476b70a
+		lineageTag: 54c01e0d-80e7-412b-b49d-9dfffd70ea17
 		summarizeBy: sum
 		sourceColumn: total_points
 
 	column final_rank
 		dataType: int64
 		formatString: 0
-		lineageTag: 211deb6e-ce3d-4950-bb9a-e1e4e29c3a3f
+		lineageTag: 1014cd53-98ac-4f9d-a42d-65174471596a
 		summarizeBy: none
 		sourceColumn: final_rank
 
 	column prize_won_inr
 		dataType: int64
 		formatString: #,##0
-		lineageTag: ac7f160a-899d-484b-b850-83896ef28b94
+		lineageTag: 39e428bb-244a-4d12-87cf-0b2ba8b59fca
 		summarizeBy: sum
 		sourceColumn: prize_won_inr
 
 	column months_since_event
 		dataType: int64
 		formatString: 0
-		lineageTag: 7aebdf37-2028-4e21-82d5-602e94f8c12a
+		lineageTag: 8d2f09c2-84ce-4ad3-913b-3c802bf16489
 		summarizeBy: sum
 		sourceColumn: months_since_event
 
 	column decay_multiplier
 		dataType: double
 		formatString: 0.0
-		lineageTag: 0d24023c-2c9e-4586-bae1-3dfd3b034407
+		lineageTag: 74a1de7e-2b8c-4192-883e-74127f98eb92
 		summarizeBy: sum
 		sourceColumn: decay_multiplier
 
 	column decayed_global_points
 		dataType: double
 		formatString: #,##0.0
-		lineageTag: 9e652601-9adc-406a-8d7c-cf032ad2909a
+		lineageTag: 5d58a392-dde6-4ca8-bb41-46fbc7a20e22
 		summarizeBy: sum
 		sourceColumn: decayed_global_points
 

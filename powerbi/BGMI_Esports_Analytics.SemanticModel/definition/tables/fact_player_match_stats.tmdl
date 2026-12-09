@@ -1,82 +1,82 @@
 table fact_player_match_stats
-	lineageTag: 3c2205f2-9719-469a-af11-99310be9f88f
+	lineageTag: aacb825d-9f6b-421f-a61a-1a4f46e1bb25
 
 	column stat_id
 		dataType: string
-		lineageTag: f96bbb06-754c-41f0-9917-7cba36ffd1fd
+		lineageTag: b8e628f8-1528-4284-b1e4-c572c931679a
 		summarizeBy: none
 		sourceColumn: stat_id
 
 	column tournament_id
 		dataType: string
-		lineageTag: 01c52b9c-7a64-4f62-a076-2df7b44f8f38
+		lineageTag: fc2903ad-0544-4186-8846-824bdba49658
 		summarizeBy: none
 		sourceColumn: tournament_id
 
 	column team_id
 		dataType: string
-		lineageTag: 2c271469-602e-4e79-ac99-05b06e213b07
+		lineageTag: 93249bb7-6416-440e-81a6-a93229912a51
 		summarizeBy: none
 		sourceColumn: team_id
 
 	column player_id
 		dataType: string
-		lineageTag: 855a8205-caed-4190-929a-26574c362a80
+		lineageTag: 56e7acbd-379a-45c0-a086-1d3b4ec9018d
 		summarizeBy: none
 		sourceColumn: player_id
 
 	column map_name
 		dataType: string
-		lineageTag: 457c0387-5849-4aa8-a36e-1a9cd387a282
+		lineageTag: fad9619c-bd8b-4605-a0ca-eb5c73f6aee4
 		summarizeBy: none
 		sourceColumn: map_name
 
 	column matches_played
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 2f7f97aa-cd52-44c0-8c65-03e118798ea1
+		lineageTag: 5148f85a-8c0c-4038-8171-156121cbb4cc
 		summarizeBy: sum
 		sourceColumn: matches_played
 
 	column finishes
 		dataType: int64
 		formatString: #,##0
-		lineageTag: f6432977-f0ae-4561-a83a-c9e165236585
+		lineageTag: d80fcb2a-d77a-4f1a-932b-007bbc777971
 		summarizeBy: sum
 		sourceColumn: finishes
 
 	column damage
 		dataType: double
 		formatString: #,##0.0
-		lineageTag: ab3e947a-e13e-4da7-8a2f-fa9955691e2f
+		lineageTag: 969747e9-2a4e-4460-a814-7337909e0b74
 		summarizeBy: sum
 		sourceColumn: damage
 
 	column survival_minutes
 		dataType: double
 		formatString: #,##0.0
-		lineageTag: 5caaf661-5d03-4f6b-9112-84e635053617
+		lineageTag: 138a91bf-c5f9-4080-af80-401e27e5e944
 		summarizeBy: sum
 		sourceColumn: survival_minutes
 
 	column zero_elim_matches
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 2026f998-cc7d-4130-a203-d87d7f32e2e5
+		lineageTag: 7e886c76-a735-4c20-9547-7d9fbe89c871
 		summarizeBy: sum
 		sourceColumn: zero_elim_matches
 
 	column five_plus_elim_matches
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 8493b059-0bd3-45a6-ac3c-08a548296d6c
+		lineageTag: a91c9a25-3b13-438d-9744-4f6839926d89
 		summarizeBy: sum
 		sourceColumn: five_plus_elim_matches
 
 	column mvp_awards
 		dataType: int64
 		formatString: 0
-		lineageTag: 226827e8-5e1e-458b-b5e0-8f8525b56fcf
+		lineageTag: 59ed0994-d342-4a77-852e-99ecfb535c4f
 		summarizeBy: sum
 		sourceColumn: mvp_awards
 

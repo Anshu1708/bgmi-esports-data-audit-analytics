@@ -1,33 +1,33 @@
 table dim_teams
-	lineageTag: 34c9f200-b3f1-40e5-92e5-9bfc51684990
+	lineageTag: 75382d87-b3aa-4bd6-a664-096969d153ce
 
 	column team_id
 		dataType: string
-		lineageTag: 66540414-5ac8-4cea-9496-1dd2caad511a
+		lineageTag: 7fe2e7be-12c9-4e53-9d86-d71c5282a872
 		summarizeBy: none
 		sourceColumn: team_id
 
 	column team_name
 		dataType: string
-		lineageTag: 33bec41c-5f18-4e64-9ba1-c0a525696c34
+		lineageTag: 0db12a7f-3486-495c-8933-3f9529155b31
 		summarizeBy: none
 		sourceColumn: team_name
 
 	column team_tag
 		dataType: string
-		lineageTag: 15217630-6cf1-419d-91b5-f8a5e33de3c1
+		lineageTag: 4734c0e4-104d-4837-9f60-e2f5ff98b2ec
 		summarizeBy: none
 		sourceColumn: team_tag
 
 	column region
 		dataType: string
-		lineageTag: 227dcab5-52ea-4fc2-8d88-9b6f982f5ccf
+		lineageTag: 28bd32b7-2406-4862-aec0-404367f6d0ab
 		summarizeBy: none
 		sourceColumn: region
 
 	column status
 		dataType: string
-		lineageTag: 8702a5d2-5a86-4e36-8b5a-ef33312623a4
+		lineageTag: e0d2c12b-0ac4-459d-bda6-d614445513ce
 		summarizeBy: none
 		sourceColumn: status
 

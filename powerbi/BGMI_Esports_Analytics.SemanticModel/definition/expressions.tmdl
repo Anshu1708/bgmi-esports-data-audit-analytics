@@ -1,8 +1,6 @@
-expression DataFolderPath =
-		"C:\Users\MacBookPro\.gemini\antigravity\scratch\anshu-data-analyst-portfolio\01_esports_data_audit_and_analytics\data_clean" meta
-		[
-			IsParameterQuery = true,
-			IsParameterQueryRequired = true,
-			Type = "Text"
-		]
-	lineageTag: 980ecd29-812c-45c3-902b-854e3034190f
+expression DataFolderPath = "C:\Users\MacBookPro\.gemini\antigravity\scratch\anshu-data-analyst-portfolio\01_esports_data_audit_and_analytics\data_clean" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 334bae16-c9f1-4dfd-bfdf-f32e990f4ce9
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
