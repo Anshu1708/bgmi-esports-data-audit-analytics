@@ -1,0 +1,58 @@
+table Calendar
+	lineageTag: ac0e9449-7cf1-4287-9a56-968d74ac53f1
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 009cde29-19f4-45a3-bf23-79df5820e1ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		formatString: 0
+		lineageTag: ecae38eb-a591-4b12-ac27-b876fd8150ad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Month
+		lineageTag: 46c37039-e364-401b-ab1a-d403fc95c13f
+		summarizeBy: none
+		sortByColumn: MonthNum
+		isNameInferred
+		sourceColumn: [Month]
+
+	column MonthNum
+		isHidden
+		lineageTag: e024122e-0cba-4b27-8837-44edfd7377ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNum]
+
+	column YearMonth
+		lineageTag: 3e21a072-00bd-4131-8d6d-e9e2e02f98eb
+		summarizeBy: none
+		sortByColumn: YearMonthSort
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+	column YearMonthSort
+		isHidden
+		lineageTag: dfe5352c-b510-4fbe-97aa-d5bd12bd9e0e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+					CALENDAR(DATE(2025, 1, 1), DATE(2026, 12, 31)),
+					"Year", YEAR([Date]),
+					"Month", FORMAT([Date], "MMM"),
+					"MonthNum", MONTH([Date]),
+					"YearMonth", FORMAT([Date], "yyyy-MM"),
+					"YearMonthSort", YEAR([Date]) * 100 + MONTH([Date])
+				)

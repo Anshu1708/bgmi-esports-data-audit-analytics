@@ -33,7 +33,7 @@ Built a reproducible Python + SQL + Power BI solution that turns raw messy match
 2. **Canonical Normalization & Deduplication:** Built a case-insensitive canonical `CANONICAL_TEAMS` lookup dictionary to resolve team aliases to `TM01–TM20`, removed duplicate `record_id` entries, stripped ordinal suffixes (`st`/`nd`/`rd`/`th`) to parse all dates into `YYYY-MM-DD`, and restored missing role/prize metadata.
 3. **Deterministic KPI Recalculation & Decay Scoring:** Recomputed `total_points = position_points + finish_points` directly from base columns and engineered `decay_multiplier` + `decayed_global_points` columns.
 4. **Star Schema Modeling & SQL Analytics (`sql/analytics_queries.sql`):** Exported clean dimension and fact CSVs into `data_clean/`, loaded them into SQLite (`outputs/esports_analytics.db`), and executed 5 CTE + Window Function (`DENSE_RANK()`, `RANK()`) queries saved to `outputs/query_results.txt`.
-5. **Visualization & BI Layer (`powerbi/dax_measures.md` & `outputs/dashboard_preview.png`):** Documented Power BI Star Schema relationships and DAX measures (`Decayed Global Points`, `Finishes Per Match`, `Finals Qualification %`) and generated a 4-panel executive summary dashboard.
+5. **Visualization & BI Layer (`powerbi/BGMI_Esports_Analytics.pbip`, `powerbi/dax_measures.md` & `outputs/dashboard_preview.png`):** Built a 4-page custom-themed (**Obsidian & Esports Gold**) Power BI Project (`.pbip` + TMDL + PBIR) with a Star Schema semantic model, 23 DAX measures, custom curved header/dock UI, left filter rail, and 4 interactive pages (**KIE Rankings**, **Player & Map Meta**, **Grassroots Funnel**, **Leaderboard & Audit**).
 
 ---
 
@@ -44,9 +44,13 @@ Built a reproducible Python + SQL + Power BI solution that turns raw messy match
 ├── data_clean/                  # Audited Star Schema CSVs (3 dims, 2 facts)
 ├── scripts/run_pipeline.py      # Deterministic ETL, audit logger & visual builder
 ├── sql/analytics_queries.sql    # 5 CTE + Window Function analytical queries
-├── powerbi/dax_measures.md      # Power BI Star Schema model & DAX measures
+├── powerbi/
+│   ├── BGMI_Esports_Analytics.pbip           # Power BI Desktop Project (4-page custom theme)
+│   ├── BGMI_Esports_Analytics.Report/        # PBIR report definition, theme & background assets
+│   ├── BGMI_Esports_Analytics.SemanticModel/ # TMDL Star Schema, 23 DAX measures & Calendar
+│   └── dax_measures.md                       # Power BI Star Schema model & DAX reference
 └── outputs/
-    ├── dashboard_preview.png    # 4-panel executive visualization
+    ├── dashboard_preview.png    # High-res Power BI executive dashboard preview
     ├── esports_analytics.db     # SQLite database built from clean tables
     ├── query_results.txt        # Verified SQL query outputs
     └── summary_metrics.json     # Machine-readable audit & KPI summary
@@ -58,4 +62,4 @@ Built a reproducible Python + SQL + Power BI solution that turns raw messy match
 ```bash
 python scripts/run_pipeline.py
 ```
-Connect Power BI Desktop to `data_clean/*.csv` using the relationships and DAX measures in [powerbi/dax_measures.md](powerbi/dax_measures.md).
+Open [BGMI_Esports_Analytics.pbip](powerbi/BGMI_Esports_Analytics.pbip) directly in **Power BI Desktop** (if cloned to a different path, update the `DataFolderPath` Power Query parameter under **Transform data → Edit parameters** to point to your `data_clean/` folder, then save as `.pbix` if desired).

@@ -1,0 +1,71 @@
+table dim_tournaments
+	lineageTag: 5e45a0e6-afa8-45fb-b7da-965f7c429b43
+
+	column tournament_id
+		dataType: string
+		lineageTag: f620a6a3-9b90-4d8c-81cf-16b9a55d97a1
+		summarizeBy: none
+		sourceColumn: tournament_id
+
+	column tournament_name
+		dataType: string
+		lineageTag: 29467ae5-39f1-4960-917a-3a2ca0348913
+		summarizeBy: none
+		sourceColumn: tournament_name
+
+	column tier
+		dataType: string
+		lineageTag: 22334e26-7333-42ac-8268-359fcfb23f8a
+		summarizeBy: none
+		sourceColumn: tier
+
+	column circuit_type
+		dataType: string
+		lineageTag: 9fe69ed2-f8ff-4663-a4b0-f2f6160d1363
+		summarizeBy: none
+		sourceColumn: circuit_type
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 53558fa5-23da-4db1-84c1-c03667b3f9ad
+		summarizeBy: none
+		sourceColumn: start_date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6405adbd-42cb-4786-8316-d28b74121059
+		summarizeBy: none
+		sourceColumn: end_date
+
+	column prize_pool_inr
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 22997fa3-cc77-49a4-8ef9-d34168c99792
+		summarizeBy: sum
+		sourceColumn: prize_pool_inr
+
+	column total_registered_teams
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4ebb8792-1a05-43ba-9653-b94c3e9aa84f
+		summarizeBy: sum
+		sourceColumn: total_registered_teams
+
+	column finals_teams
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d716f171-c249-4803-9b6a-6924d240e1c0
+		summarizeBy: sum
+		sourceColumn: finals_teams
+
+	partition dim_tournaments = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\dim_tournaments.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tournament_id", type text}, {"tournament_name", type text}, {"tier", type text}, {"circuit_type", type text}, {"start_date", type date}, {"end_date", type date}, {"prize_pool_inr", Int64.Type}, {"total_registered_teams", Int64.Type}, {"finals_teams", Int64.Type}})
+				in
+					#"Changed Type"

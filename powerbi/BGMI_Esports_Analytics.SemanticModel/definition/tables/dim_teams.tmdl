@@ -1,0 +1,42 @@
+table dim_teams
+	lineageTag: 34c9f200-b3f1-40e5-92e5-9bfc51684990
+
+	column team_id
+		dataType: string
+		lineageTag: 66540414-5ac8-4cea-9496-1dd2caad511a
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column team_name
+		dataType: string
+		lineageTag: 33bec41c-5f18-4e64-9ba1-c0a525696c34
+		summarizeBy: none
+		sourceColumn: team_name
+
+	column team_tag
+		dataType: string
+		lineageTag: 15217630-6cf1-419d-91b5-f8a5e33de3c1
+		summarizeBy: none
+		sourceColumn: team_tag
+
+	column region
+		dataType: string
+		lineageTag: 227dcab5-52ea-4fc2-8d88-9b6f982f5ccf
+		summarizeBy: none
+		sourceColumn: region
+
+	column status
+		dataType: string
+		lineageTag: 8702a5d2-5a86-4e36-8b5a-ef33312623a4
+		summarizeBy: none
+		sourceColumn: status
+
+	partition dim_teams = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\dim_teams.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"team_id", type text}, {"team_name", type text}, {"team_tag", type text}, {"region", type text}, {"status", type text}})
+				in
+					#"Changed Type"

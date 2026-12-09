@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BGMI_Esports_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e60228c2-d636-42cd-8c82-c51bba1fcc67"
+  }
+}

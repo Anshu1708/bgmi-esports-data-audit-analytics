@@ -1,0 +1,8 @@
+expression DataFolderPath =
+		"C:\Users\MacBookPro\.gemini\antigravity\scratch\anshu-data-analyst-portfolio\01_esports_data_audit_and_analytics\data_clean" meta
+		[
+			IsParameterQuery = true,
+			IsParameterQueryRequired = true,
+			Type = "Text"
+		]
+	lineageTag: 980ecd29-812c-45c3-902b-854e3034190f

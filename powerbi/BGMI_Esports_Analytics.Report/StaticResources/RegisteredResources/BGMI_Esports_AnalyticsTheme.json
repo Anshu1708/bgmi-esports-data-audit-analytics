@@ -1,0 +1,44 @@
+{
+  "$schema": "https://powerbi.com/product/schema#reportTheme",
+  "name": "BGMIEsportsObsidianGold",
+  "dataColors": [
+    "#F5B700",
+    "#00D4FF",
+    "#10B981",
+    "#FB7185",
+    "#A78BFA",
+    "#F97316",
+    "#38BDF8",
+    "#FACC15"
+  ],
+  "good": "#10B981",
+  "neutral": "#F5B700",
+  "bad": "#FB7185",
+  "foreground": "#F8FAFC",
+  "foregroundNeutralSecondary": "#94A3B8",
+  "background": "#111930",
+  "backgroundLight": "#1A2747",
+  "accent": "#F5B700",
+  "textClasses": {
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F5B700"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#E2E8F0"
+    },
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F5B700"
+    }
+  }
+}
