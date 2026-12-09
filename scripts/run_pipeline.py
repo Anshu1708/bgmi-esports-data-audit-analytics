@@ -414,7 +414,7 @@ def build_dashboard_visuals(audit: dict, query_results: dict[str, pd.DataFrame])
     ax4.set_ylabel("Avg Finishes per Match")
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
-    plt.savefig(OUT_DIR / "dashboard_preview.png", dpi=160)
+    plt.savefig(OUT_DIR / "eda_summary_charts.png", dpi=160)
     plt.close(fig)
 
     top_team = query_results["query_1"].iloc[0]

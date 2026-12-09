@@ -1,23 +1,23 @@
-relationship f4a473a8-ed3f-42c0-879d-f4981946f07e
+relationship 3683d233-3b3d-4cca-8142-1713a0cdc60e
 	fromColumn: fact_team_tournament_results.tournament_id
 	toColumn: dim_tournaments.tournament_id
 
-relationship eca3774c-9403-4c46-a272-94f7475a30cb
+relationship e4125883-b3e7-4e11-86ca-8827c57333a5
 	fromColumn: fact_team_tournament_results.team_id
 	toColumn: dim_teams.team_id
 
-relationship 2d981a94-c03c-4c2e-824b-b6e0aafddd46
+relationship 5b09f6e5-847e-4294-948e-f0b7a6ace85f
 	fromColumn: dim_players.team_id
 	toColumn: dim_teams.team_id
 
-relationship 89783876-5239-4ea9-95d2-615fdbb137b5
+relationship 44770256-4e36-4bc0-87ed-efa8cf92f608
 	fromColumn: fact_player_match_stats.player_id
 	toColumn: dim_players.player_id
 
-relationship 2ed2e72b-d6f4-4804-8285-82e8df1b079e
+relationship ef2ae026-2337-4f81-911d-627b442d7416
 	fromColumn: fact_player_match_stats.tournament_id
 	toColumn: dim_tournaments.tournament_id
 
-relationship 8744f9df-17b0-4d8f-a3a5-7d7a3a6b670a
+relationship d090dae5-38ec-4022-8c75-c016d861fc19
 	fromColumn: dim_tournaments.start_date
 	toColumn: Calendar.Date

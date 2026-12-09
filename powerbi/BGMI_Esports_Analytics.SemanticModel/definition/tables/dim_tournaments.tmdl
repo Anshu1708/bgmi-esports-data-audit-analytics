@@ -1,62 +1,62 @@
 table dim_tournaments
-	lineageTag: f206bb95-2fbd-4a22-8c2b-d799bcdc3113
+	lineageTag: a7cb142b-d684-454a-b80b-c9f80242ea79
 
 	column tournament_id
 		dataType: string
-		lineageTag: 5be6612e-1259-4490-b62c-192e5dbd85a5
+		lineageTag: 52c8b9ce-ec06-4a00-ae03-8950307f9d12
 		summarizeBy: none
 		sourceColumn: tournament_id
 
 	column tournament_name
 		dataType: string
-		lineageTag: ca67821f-f3df-4036-8712-95f3cd5dce40
+		lineageTag: a7ff019f-81e1-4243-867e-02a2f5b4ff07
 		summarizeBy: none
 		sourceColumn: tournament_name
 
 	column tier
 		dataType: string
-		lineageTag: 5ec74a0c-5e7d-4dd6-8f62-5de744001a09
+		lineageTag: b73f1442-6ce8-4284-8766-0ab26f34058e
 		summarizeBy: none
 		sourceColumn: tier
 
 	column circuit_type
 		dataType: string
-		lineageTag: 412995d4-32cd-48d8-ba26-f726ff9c45c7
+		lineageTag: b1c89110-34b3-43a6-96a2-b867e11ff8a0
 		summarizeBy: none
 		sourceColumn: circuit_type
 
 	column start_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: 2b58dd11-309a-4b2f-9587-c50d7d9b70ae
+		lineageTag: b0f58ac8-2ea1-4b94-bc2c-c2c514e100af
 		summarizeBy: none
 		sourceColumn: start_date
 
 	column end_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: c8259e05-70e3-4b00-b12a-bc3ed32d12c7
+		lineageTag: 4a0a6b85-ce0b-4506-80cc-5292803e43b9
 		summarizeBy: none
 		sourceColumn: end_date
 
 	column prize_pool_inr
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 5635d7f5-73a5-481f-9ff8-d0e0fa0847ca
+		lineageTag: a1e6c1ee-2a66-4e2a-a962-06388e26420c
 		summarizeBy: sum
 		sourceColumn: prize_pool_inr
 
 	column total_registered_teams
 		dataType: int64
 		formatString: #,##0
-		lineageTag: f1955739-48b2-41ef-b4ed-7204b43ff207
+		lineageTag: a8a0b077-191e-4a55-a223-6d5170f2f997
 		summarizeBy: sum
 		sourceColumn: total_registered_teams
 
 	column finals_teams
 		dataType: int64
 		formatString: #,##0
-		lineageTag: c088507c-62fe-4000-8239-4ba03ad49188
+		lineageTag: 422060d9-215f-4ef8-ba4f-d41e668524fd
 		summarizeBy: sum
 		sourceColumn: finals_teams
 
