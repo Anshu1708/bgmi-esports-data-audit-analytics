@@ -1,0 +1,32 @@
+table dim_maps
+	lineageTag: f6f3492c-7dff-4f67-8ce7-82428b9ba984
+
+	column map_name
+		dataType: string
+		sortByColumn: map_order
+		lineageTag: ef7dc5c8-6690-45bf-be26-535c704626d2
+		summarizeBy: none
+		sourceColumn: map_name
+
+	column map_order
+		dataType: int64
+		formatString: 0
+		lineageTag: e971afdb-0b8a-4146-b2f5-f1b128caccd3
+		summarizeBy: none
+		sourceColumn: map_order
+
+	column map_color
+		dataType: string
+		lineageTag: 5c310e10-06ff-4453-9b44-163a3b73591f
+		summarizeBy: none
+		sourceColumn: map_color
+
+	partition dim_maps = m
+		mode: import
+		source =
+				let
+					S = Csv.Document(File.Contents(MediaFolderPath & "\dim_maps.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H = Table.PromoteHeaders(S, [PromoteAllScalars=true]),
+					T = Table.TransformColumnTypes(H,{{"map_name", type text}, {"map_order", Int64.Type}, {"map_color", type text}})
+				in
+					T

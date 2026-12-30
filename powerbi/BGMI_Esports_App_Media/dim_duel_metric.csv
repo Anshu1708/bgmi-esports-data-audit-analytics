@@ -1,0 +1,6 @@
+metric_id,metric_label,sort_order
+KIE,KIE Decayed Points,1
+WWCD,Total WWCD Wins,2
+FIN,Finish Points,3
+DMG,Avg Damage / Match,4
+FPM,Finishes / Player-Match,5

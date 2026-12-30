@@ -1,0 +1,88 @@
+table dim_opponent_teams
+	lineageTag: a148dea6-4411-47e2-a6ee-1529c001aee8
+
+	column team_id
+		dataType: string
+		lineageTag: 9ed9b066-cad7-4832-8ef9-6a77d8fc35d9
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column team_name
+		dataType: string
+		sortByColumn: kie_rank
+		lineageTag: 4bbef452-46b8-43b3-a7d4-fbd76968d07e
+		summarizeBy: none
+		sourceColumn: team_name
+
+	column team_tag
+		dataType: string
+		lineageTag: 9a3c9953-21e9-406a-9302-93e6d37fb753
+		summarizeBy: none
+		sourceColumn: team_tag
+
+	column region
+		dataType: string
+		lineageTag: 7328983c-7c70-407e-a478-2dd1ca242c54
+		summarizeBy: none
+		sourceColumn: region
+
+	column status
+		dataType: string
+		lineageTag: b6924bf8-e5b2-4d40-b1ed-f8f0622391f2
+		summarizeBy: none
+		sourceColumn: status
+
+	column team_short
+		dataType: string
+		sortByColumn: kie_rank
+		lineageTag: ee64770a-0db2-4946-9b7d-dfa6809d598a
+		summarizeBy: none
+		sourceColumn: team_short
+
+	column kie_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: f336ba86-986b-4f90-a4db-18be586be92a
+		summarizeBy: none
+		sourceColumn: kie_rank
+
+	column primary_hex
+		dataType: string
+		lineageTag: 35cfe15d-07ed-4a04-b69c-915daed04a87
+		summarizeBy: none
+		sourceColumn: primary_hex
+
+	column secondary_hex
+		dataType: string
+		lineageTag: d688473f-cdf9-44db-b551-d1f47d748947
+		summarizeBy: none
+		sourceColumn: secondary_hex
+
+	column total_prize_won_inr
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 43a06090-0bc0-4331-9a84-cd0ff362639e
+		summarizeBy: sum
+		sourceColumn: total_prize_won_inr
+
+	column logo_data_url
+		dataType: string
+		dataCategory: ImageUrl
+		lineageTag: 78708cc7-43c5-4e25-9a8d-d012c683f48e
+		summarizeBy: none
+		sourceColumn: logo_data_url
+
+	partition dim_opponent_teams = m
+		mode: import
+		source =
+				let
+					Base = Csv.Document(File.Contents(DataFolderPath & "\dim_teams.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H1 = Table.PromoteHeaders(Base, [PromoteAllScalars=true]),
+					T1 = Table.TransformColumnTypes(H1,{{"team_id", type text}, {"team_name", type text}, {"team_tag", type text}, {"region", type text}, {"status", type text}}),
+					Med = Csv.Document(File.Contents(MediaFolderPath & "\team_media.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H2 = Table.PromoteHeaders(Med, [PromoteAllScalars=true]),
+					T2 = Table.TransformColumnTypes(H2,{{"team_id", type text}, {"team_short", type text}, {"kie_rank", Int64.Type}, {"primary_hex", type text}, {"secondary_hex", type text}, {"total_prize_won_inr", Int64.Type}, {"logo_data_url", type text}}),
+					J = Table.NestedJoin(T1, {"team_id"}, T2, {"team_id"}, "M", JoinKind.LeftOuter),
+					Ex = Table.ExpandTableColumn(J, "M", {"team_short", "kie_rank", "primary_hex", "secondary_hex", "total_prize_won_inr", "logo_data_url"})
+				in
+					Ex

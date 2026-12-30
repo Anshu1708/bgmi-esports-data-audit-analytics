@@ -1,0 +1,91 @@
+table fact_player_match_stats
+	lineageTag: 762da03b-f637-479a-a4a5-296c061d52ee
+
+	column stat_id
+		dataType: string
+		lineageTag: 247942a6-2f3c-470b-880f-f4b763bc24b9
+		summarizeBy: none
+		sourceColumn: stat_id
+
+	column tournament_id
+		dataType: string
+		lineageTag: 52b2ace4-4035-4a3a-9f3a-314f3301f16e
+		summarizeBy: none
+		sourceColumn: tournament_id
+
+	column team_id
+		dataType: string
+		lineageTag: c9b78670-f079-4369-a5e8-1538e79754de
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column player_id
+		dataType: string
+		lineageTag: 162b0cf3-a0e9-41ac-94ec-dbc04da165eb
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column map_name
+		dataType: string
+		lineageTag: 4cd3b762-733e-4ab2-b7d2-38c5fc5ff86c
+		summarizeBy: none
+		sourceColumn: map_name
+
+	column matches_played
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9ba05d1d-91d9-4049-b929-f09f2289c848
+		summarizeBy: sum
+		sourceColumn: matches_played
+
+	column finishes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 30384762-e85e-4803-bb70-c5dee88bc1e8
+		summarizeBy: sum
+		sourceColumn: finishes
+
+	column damage
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 13219109-19cf-49e0-b8e4-bcb60fc0070d
+		summarizeBy: sum
+		sourceColumn: damage
+
+	column survival_minutes
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 48600df4-b8ac-4af8-82df-1bfa391b2a6a
+		summarizeBy: sum
+		sourceColumn: survival_minutes
+
+	column zero_elim_matches
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c61fd882-d95b-4085-a04e-08214388b8ec
+		summarizeBy: sum
+		sourceColumn: zero_elim_matches
+
+	column five_plus_elim_matches
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 2bb582de-7ca6-4720-af96-0eace4c46643
+		summarizeBy: sum
+		sourceColumn: five_plus_elim_matches
+
+	column mvp_awards
+		dataType: int64
+		formatString: 0
+		lineageTag: e9b2c80c-7763-4155-a36c-e648f85313e2
+		summarizeBy: sum
+		sourceColumn: mvp_awards
+
+	partition fact_player_match_stats = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\fact_player_match_stats.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"stat_id", type text}, {"tournament_id", type text}, {"team_id", type text}, {"player_id", type text}, {"map_name", type text}, {"matches_played", Int64.Type}, {"finishes", Int64.Type}, {"damage", type number}, {"survival_minutes", type number}, {"zero_elim_matches", Int64.Type}, {"five_plus_elim_matches", Int64.Type}, {"mvp_awards", Int64.Type}})
+				in
+					#"Changed Type"

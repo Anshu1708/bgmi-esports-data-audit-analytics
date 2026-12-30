@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BGMI_Esports_App_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f29e001-a1c2-434b-9e01-110022334455"
+  }
+}

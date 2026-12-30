@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "bm_w1_prize"
+    },
+    {
+      "name": "bm_w2_funnel"
+    },
+    {
+      "name": "bm_w3_audit"
+    },
+    {
+      "name": "bm_w4_decay"
+    },
+    {
+      "name": "bm_w5_scout"
+    }
+  ]
+}

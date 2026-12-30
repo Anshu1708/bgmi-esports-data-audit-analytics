@@ -1,0 +1,9 @@
+expression DataFolderPath = "C:\Users\MacBookPro\.gemini\antigravity\scratch\anshu-data-analyst-portfolio\01_esports_data_audit_and_analytics\data_clean" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e18950dc-5e32-40ed-940a-8d719a6c0358
+
+	annotation PBI_ResultType = Text
+
+expression MediaFolderPath = "C:\Users\MacBookPro\.gemini\antigravity\scratch\anshu-data-analyst-portfolio\01_esports_data_audit_and_analytics\powerbi\BGMI_Esports_App_Media" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a778290b-419c-482b-810e-220155901122
+
+	annotation PBI_ResultType = Text

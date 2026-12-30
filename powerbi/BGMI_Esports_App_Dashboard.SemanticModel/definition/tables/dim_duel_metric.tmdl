@@ -1,0 +1,32 @@
+table dim_duel_metric
+	lineageTag: a820be09-e5a2-4450-9a2f-7e91e876f39d
+
+	column metric_id
+		dataType: string
+		lineageTag: 99e68b11-3b8f-46aa-bfa8-2ddfe0a26db8
+		summarizeBy: none
+		sourceColumn: metric_id
+
+	column metric_label
+		dataType: string
+		sortByColumn: sort_order
+		lineageTag: 1b1eed4c-97b8-4b04-9d44-088811d62f8c
+		summarizeBy: none
+		sourceColumn: metric_label
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 90fade0a-b505-43f6-8c03-4150ef2cdc9b
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_duel_metric = m
+		mode: import
+		source =
+				let
+					S = Csv.Document(File.Contents(MediaFolderPath & "\dim_duel_metric.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H = Table.PromoteHeaders(S, [PromoteAllScalars=true]),
+					T = Table.TransformColumnTypes(H,{{"metric_id", type text}, {"metric_label", type text}, {"sort_order", Int64.Type}})
+				in
+					T

@@ -1,0 +1,35 @@
+relationship 3683d233-3b3d-4cca-8142-1713a0cdc60e
+	fromColumn: fact_team_tournament_results.tournament_id
+	toColumn: dim_tournaments.tournament_id
+
+relationship e4125883-b3e7-4e11-86ca-8827c57333a5
+	fromColumn: fact_team_tournament_results.team_id
+	toColumn: dim_teams.team_id
+
+relationship 5b09f6e5-847e-4294-948e-f0b7a6ace85f
+	fromColumn: dim_players.team_id
+	toColumn: dim_teams.team_id
+
+relationship 44770256-4e36-4bc0-87ed-efa8cf92f608
+	fromColumn: fact_player_match_stats.player_id
+	toColumn: dim_players.player_id
+
+relationship ef2ae026-2337-4f81-911d-627b442d7416
+	fromColumn: fact_player_match_stats.tournament_id
+	toColumn: dim_tournaments.tournament_id
+
+relationship d090dae5-38ec-4022-8c75-c016d861fc19
+	fromColumn: dim_tournaments.start_date
+	toColumn: Calendar.Date
+
+relationship f112a981-4b2e-4f01-9a10-550100110001
+	fromColumn: fact_player_match_stats.map_name
+	toColumn: dim_maps.map_name
+
+relationship f112a981-4b2e-4f01-9a10-550100110002
+	fromColumn: map_zones.map_name
+	toColumn: dim_maps.map_name
+
+relationship f112a981-4b2e-4f01-9a10-550100110003
+	fromColumn: dim_opponent_players.team_id
+	toColumn: dim_opponent_teams.team_id

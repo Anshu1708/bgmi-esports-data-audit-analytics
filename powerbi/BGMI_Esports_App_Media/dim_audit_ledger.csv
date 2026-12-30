@@ -1,0 +1,7 @@
+audit_id,audit_check,records_fixed,sample_normalized,severity,sort_order
+A1,Team Spelling Variants Unified,81,iQOO SouL / SOUL -> Team SouL,High,1
+A2,KPI Total Points Arithmetic Bugs,22,Pos + Fin != Total Reconciled,Critical,2
+A3,Missing Athlete Roles Backfilled,22,Blank Role -> IGL / Assaulter,Medium,3
+A4,Non-ISO Date Strings Standardized,12,30th Oct 2026 -> 2026-10-30,Medium,4
+A5,Duplicate Record Rows Cut,4,132 Raw -> 128 Unique Rows,High,5
+A6,Missing Prize Pools Restored,1,Gully Wars Pool -> INR 10.0L,High,6

@@ -1,0 +1,106 @@
+table fact_team_tournament_results
+	lineageTag: fdc8bc71-b437-4e4c-bf97-9151015b92a8
+
+	column record_id
+		dataType: string
+		lineageTag: b050a65d-ae76-4e3b-bbf8-a375c7dee87c
+		summarizeBy: none
+		sourceColumn: record_id
+
+	column tournament_id
+		dataType: string
+		lineageTag: 08f8cd71-9b66-4a4c-b235-062c663c3a16
+		summarizeBy: none
+		sourceColumn: tournament_id
+
+	column team_id
+		dataType: string
+		lineageTag: 832c2b13-d1b3-4597-afc7-3a69805a48eb
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column stage
+		dataType: string
+		lineageTag: d90d6570-dfff-4322-a2c0-aeaab198509c
+		summarizeBy: none
+		sourceColumn: stage
+
+	column matches_played
+		dataType: int64
+		formatString: #,##0
+		lineageTag: aa55426f-8cb2-4d74-86e6-f4e94d96bddb
+		summarizeBy: sum
+		sourceColumn: matches_played
+
+	column wwcd
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e0573000-1a83-4c4c-999d-fca5a2485a2e
+		summarizeBy: sum
+		sourceColumn: wwcd
+
+	column position_points
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 28f11089-a743-4849-8df3-b0f894b01605
+		summarizeBy: sum
+		sourceColumn: position_points
+
+	column finish_points
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8b134843-254d-4ce0-9374-32f6dc34ef59
+		summarizeBy: sum
+		sourceColumn: finish_points
+
+	column total_points
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 32627c70-ada0-47be-82e3-3644052d5ea6
+		summarizeBy: sum
+		sourceColumn: total_points
+
+	column final_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 1704e247-44b6-4db4-a1ce-c38c18ebf4aa
+		summarizeBy: none
+		sourceColumn: final_rank
+
+	column prize_won_inr
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f2ec1e3d-7286-4f4f-976d-df510dda2b0b
+		summarizeBy: sum
+		sourceColumn: prize_won_inr
+
+	column months_since_event
+		dataType: int64
+		formatString: 0
+		lineageTag: c12a6e2e-63ad-4ec8-893e-f5731f81ab9c
+		summarizeBy: sum
+		sourceColumn: months_since_event
+
+	column decay_multiplier
+		dataType: double
+		formatString: 0.0
+		lineageTag: b01fbeb9-ff8d-4ca9-9b46-824cb72f3dcd
+		summarizeBy: sum
+		sourceColumn: decay_multiplier
+
+	column decayed_global_points
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 437d9875-332f-400d-b5cd-eb714e4fc414
+		summarizeBy: sum
+		sourceColumn: decayed_global_points
+
+	partition fact_team_tournament_results = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\fact_team_tournament_results.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"record_id", type text}, {"tournament_id", type text}, {"team_id", type text}, {"stage", type text}, {"matches_played", Int64.Type}, {"wwcd", Int64.Type}, {"position_points", Int64.Type}, {"finish_points", Int64.Type}, {"total_points", Int64.Type}, {"final_rank", Int64.Type}, {"prize_won_inr", Int64.Type}, {"months_since_event", Int64.Type}, {"decay_multiplier", type number}, {"decayed_global_points", type number}})
+				in
+					#"Changed Type"

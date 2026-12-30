@@ -1,0 +1,50 @@
+table map_zones
+	lineageTag: e09b4ede-e51b-4369-a1a1-3080c7ef0f2d
+
+	column zone_id
+		dataType: string
+		lineageTag: abdb0fa0-18e6-4b7d-9ca6-597eb6f52d19
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	column zone_name
+		dataType: string
+		lineageTag: 350549df-1e1e-4845-b70c-c599e5d0c17e
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column map_name
+		dataType: string
+		lineageTag: bfe17cfa-9311-4f11-b340-efd0fe7a2c1a
+		summarizeBy: none
+		sourceColumn: map_name
+
+	column coord_x
+		dataType: int64
+		formatString: 0
+		lineageTag: 94818327-89a1-4f55-9827-d046274dabc1
+		summarizeBy: none
+		sourceColumn: coord_x
+
+	column coord_y
+		dataType: int64
+		formatString: 0
+		lineageTag: ef5bbfec-c282-4c88-a871-7134a2b10532
+		summarizeBy: none
+		sourceColumn: coord_y
+
+	column sector_role
+		dataType: string
+		lineageTag: cbeeb7a7-7f31-43e6-892a-7e53d9323e72
+		summarizeBy: none
+		sourceColumn: sector_role
+
+	partition map_zones = m
+		mode: import
+		source =
+				let
+					S = Csv.Document(File.Contents(MediaFolderPath & "\map_zones.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H = Table.PromoteHeaders(S, [PromoteAllScalars=true]),
+					T = Table.TransformColumnTypes(H,{{"zone_id", type text}, {"zone_name", type text}, {"map_name", type text}, {"coord_x", Int64.Type}, {"coord_y", Int64.Type}, {"sector_role", type text}})
+				in
+					T

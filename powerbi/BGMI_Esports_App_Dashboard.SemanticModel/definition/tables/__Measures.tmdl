@@ -1,0 +1,226 @@
+table __Measures
+	lineageTag: d0977b87-1f9e-46c6-beac-a7f875f775a7
+
+	measure 'KIE Decayed Global Points' = SUM(fact_team_tournament_results[decayed_global_points])
+		formatString: #,##0.0
+		lineageTag: 83889549-1b3c-4b5a-b1e8-1db78ae85172
+
+	measure 'Total Overall Points' = SUM(fact_team_tournament_results[position_points]) + SUM(fact_team_tournament_results[finish_points])
+		formatString: #,##0
+		lineageTag: a4db8812-622c-479d-98fa-b440f2cc1207
+
+	measure 'Total Finish Points' = SUM(fact_team_tournament_results[finish_points])
+		formatString: #,##0
+		lineageTag: 0458a822-33e5-4749-bc6f-e56f6d020b9a
+
+	measure 'Total Position Points' = SUM(fact_team_tournament_results[position_points])
+		formatString: #,##0
+		lineageTag: 02271c77-99c7-436b-a8ea-ad4c24277930
+
+	measure 'Finish Points Share %' = DIVIDE([Total Finish Points], [Total Overall Points], 0)
+		formatString: 0.0%
+		lineageTag: ae993212-a6c1-41f9-b29b-7846bac66ca7
+
+	measure 'Total WWCD' = SUM(fact_team_tournament_results[wwcd])
+		formatString: #,##0
+		lineageTag: 598d91d6-841e-409a-927f-75d728fbcaca
+
+	measure 'Total Prize Pool (Lakhs)' = DIVIDE(SUM(dim_tournaments[prize_pool_inr]), 100000, 0)
+		formatString: ₹#,##0.0\L
+		lineageTag: b127a965-fde9-424f-b3b2-1efa450baa1d
+
+	measure 'Total Prize Won INR' = SUM(fact_team_tournament_results[prize_won_inr])
+		formatString: ₹#,##0
+		lineageTag: 41ac6185-1980-4559-b555-650ade83e97f
+
+	measure 'Total Prize Won Label' =
+			VAR p = [Total Prize Won INR]
+			RETURN IF(p >= 10000000, "₹" & FORMAT(p / 10000000, "0.00") & " Cr", IF(p >= 100000, "₹" & FORMAT(p / 100000, "0.0") & "L", "₹" & FORMAT(p, "#,##0")))
+		lineageTag: f70801ef-bb1d-41ca-afa2-5201abf14798
+
+	measure 'Grand Finals Played' = COUNTROWS(fact_team_tournament_results)
+		formatString: 0
+		lineageTag: a9d1c059-19d0-47be-bf2b-3748bc21eaea
+
+	measure 'Avg Pts Per Finals' = DIVIDE([Total Overall Points], [Grand Finals Played], 0)
+		formatString: 0.0
+		lineageTag: 28acfb91-9187-4018-ad6c-428ea9b040da
+
+	measure 'Avg WWCD Per Finals' = DIVIDE([Total WWCD], [Grand Finals Played], 0)
+		formatString: 0.00
+		lineageTag: 8a439d89-02d5-459c-95bf-dc0e0a239ce3
+
+	measure 'Circuit Avg Pts Per Finals' = CALCULATE([Avg Pts Per Finals], REMOVEFILTERS(dim_teams))
+		formatString: 0.0
+		lineageTag: 1437d597-73a7-4164-9854-efe75f1bca77
+
+	measure 'Total Finishes' = SUM(fact_player_match_stats[finishes])
+		formatString: #,##0
+		lineageTag: 48a11a34-10e9-4163-af18-8d0c222181d6
+
+	measure 'Player Matches' = SUM(fact_player_match_stats[matches_played])
+		formatString: #,##0
+		lineageTag: aec4a7c0-a898-47c9-aab5-3d52cd6924e1
+
+	measure 'Finishes Per Match' = DIVIDE([Total Finishes], [Player Matches], 0)
+		formatString: 0.00
+		lineageTag: 5f9543a1-58ae-4f2b-b17e-8fe60396ac35
+
+	measure 'Avg Damage Per Match' = DIVIDE(SUM(fact_player_match_stats[damage]), [Player Matches], 0)
+		formatString: #,##0.0
+		lineageTag: 0a3894fa-585a-4e09-bea9-23b0decd0fe8
+
+	measure 'Circuit Avg Damage' = CALCULATE([Avg Damage Per Match], REMOVEFILTERS(dim_teams))
+		formatString: #,##0.0
+		lineageTag: afc84545-86cb-4fdf-97d2-b32534686856
+
+	measure 'Zero Elim Rate %' = DIVIDE(SUM(fact_player_match_stats[zero_elim_matches]), [Player Matches], 0)
+		formatString: 0.0%
+		lineageTag: 9ec96c36-9169-4680-a67d-0f2e07ae446b
+
+	measure 'Five Plus Elim Rate %' = DIVIDE(SUM(fact_player_match_stats[five_plus_elim_matches]), [Player Matches], 0)
+		formatString: 0.0%
+		lineageTag: 8e556806-bc33-4f80-85d8-def08e8ecb4c
+
+	measure 'Avg Survival Mins' = DIVIDE(SUM(fact_player_match_stats[survival_minutes]), [Player Matches], 0)
+		formatString: 0.0
+		lineageTag: e34cbb7d-9352-4293-b354-9861839574c3
+
+	measure 'Total Entrants' = SUM(dim_tournaments[total_registered_teams])
+		formatString: #,##0
+		lineageTag: 1d09b78a-ed1d-4c19-acfe-82feb9d73e25
+
+	measure 'Grand Finals Slots' = SUM(dim_tournaments[finals_teams])
+		formatString: #,##0
+		lineageTag: 62e03d9c-5619-4f24-a81d-9aaf27edeaca
+
+	measure 'Finals Qualification Rate %' = DIVIDE([Grand Finals Slots], [Total Entrants], 0)
+		formatString: 0.00%
+		lineageTag: 21e99133-10f3-4e68-a755-baef43f23912
+
+	measure 'Cumulative Tournament Points' =
+			VAR MaxDate = MAX(dim_tournaments[start_date])
+			RETURN IF(NOT ISBLANK(MAX(dim_tournaments[tournament_id])), CALCULATE([Total Overall Points], FILTER(ALLSELECTED(dim_tournaments), dim_tournaments[start_date] <= MaxDate)))
+		formatString: #,##0
+		lineageTag: 8c829b4d-7f3b-4140-a1fb-72c09b7ecc6e
+
+	measure 'Cumulative Squad Finishes' =
+			VAR MaxDate = MAX(dim_tournaments[start_date])
+			RETURN IF(NOT ISBLANK(MAX(dim_tournaments[tournament_id])), CALCULATE([Total Finishes], FILTER(ALLSELECTED(dim_tournaments), dim_tournaments[start_date] <= MaxDate)))
+		formatString: #,##0
+		lineageTag: d17c8668-1b8b-4153-be60-8b617422108e
+
+	measure 'Circuit Expected Cum Finishes' =
+			VAR MaxDate = MAX(dim_tournaments[start_date])
+			RETURN IF(NOT ISBLANK(MAX(dim_tournaments[tournament_id])), CALCULATE(DIVIDE([Total Finishes], DISTINCTCOUNT(fact_team_tournament_results[team_id]), 0), REMOVEFILTERS(dim_teams), FILTER(ALLSELECTED(dim_tournaments), dim_tournaments[start_date] <= MaxDate)))
+		formatString: #,##0
+		lineageTag: e97e91e5-9c31-4cd9-96d2-791f8931e0e3
+
+	measure 'Zone Avg Damage' =
+			VAR m = SELECTEDVALUE(map_zones[map_name])
+			RETURN CALCULATE([Avg Damage Per Match], dim_maps[map_name] = m)
+		formatString: #,##0.0
+		lineageTag: 120992c8-c4c7-45ed-9584-0a0bdd436011
+
+	measure 'Zone Coord X' = AVERAGE(map_zones[coord_x])
+		formatString: 0
+		lineageTag: 98267bdd-03cb-49be-bab8-a49c90a9eff3
+
+	measure 'Zone Coord Y' = AVERAGE(map_zones[coord_y])
+		formatString: 0
+		lineageTag: 6b037125-f599-428e-9717-6a1dcff2d888
+
+	measure 'Star MVP Name & Role' =
+			VAR StarRow = TOPN(1, dim_players, [Total Finishes], DESC)
+			RETURN MAXX(StarRow, dim_players[display_ign] & " · " & dim_players[role])
+		lineageTag: ba658bcd-702a-4b87-a55a-1585847e2298
+
+	measure 'Form Badges SVG' =
+			VAR Last4 = ADDCOLUMNS(TOPN(4, fact_team_tournament_results, RELATED(dim_tournaments[start_date]), DESC), "@dt", RELATED(dim_tournaments[start_date]), "@rk", fact_team_tournament_results[final_rank])
+			VAR Indexed = ADDCOLUMNS(Last4, "@idx", VAR CurDt = [@dt] RETURN COUNTROWS(FILTER(Last4, [@dt] <= CurDt)) - 1)
+			VAR Pills = CONCATENATEX(Indexed, VAR xPos = [@idx] * 21 VAR rk = [@rk] VAR fillC = IF(rk = 1, "%2322C55E", IF(rk <= 4, "%2338BDF8", IF(rk <= 8, "%23F59E0B", "%23475569"))) VAR txtC = IF(rk <= 8, "%23061121", "%23F8FAFC") RETURN "<rect x='" & xPos & "' y='2' width='18' height='16' rx='4' fill='" & fillC & "'/><text x='" & (xPos + 9) & "' y='13.5' font-family='Segoe UI' font-weight='700' font-size='9.5' fill='" & txtC & "' text-anchor='middle'>" & rk & "</text>", "", [@idx], ASC)
+			RETURN IF(COUNTROWS(Last4) > 0, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='86' height='20'>" & Pills & "</svg>", BLANK())
+		dataCategory: ImageUrl
+		lineageTag: a4e7af42-cc9f-490a-9252-ad43197c3aaa
+
+	measure 'Finish Bar SVG' =
+			VAR v = [Total Finishes]
+			VAR mx = MAX(MAXX(ALLSELECTED(dim_players), [Total Finishes]), 1)
+			VAR w = INT(DIVIDE(v, mx, 0) * 86)
+			RETURN IF(NOT ISBLANK(v), "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='14'><rect x='0' y='3' width='86' height='8' rx='4' fill='%231E293B'/><rect x='0' y='3' width='" & w & "' height='8' rx='4' fill='%23A3E635'/></svg>", BLANK())
+		dataCategory: ImageUrl
+		lineageTag: a9aaa01d-5bdd-479b-9d53-070bd85c144b
+
+	measure 'Audit Records Fixed' = SUM(dim_audit_ledger[records_fixed])
+		formatString: #,##0
+		lineageTag: 64add431-3423-4e0d-94ab-94d6ef6bd8c0
+
+	measure 'Clean Team Result Rows' = COUNTROWS(fact_team_tournament_results)
+		formatString: #,##0
+		lineageTag: f7aadd91-a110-4f69-ad4b-944b615c792d
+
+	measure 'Clean Match Stat Rows' = COUNTROWS(fact_player_match_stats)
+		formatString: #,##0
+		lineageTag: 21544bde-8185-4efe-b1db-a1652c5e57dd
+
+	measure 'Opp KIE Points' = CALCULATE([KIE Decayed Global Points], REMOVEFILTERS(dim_teams), TREATAS(VALUES(dim_opponent_teams[team_id]), dim_teams[team_id]))
+		formatString: #,##0.0
+		lineageTag: 0ad016dc-60c9-4e16-a0f5-762f63da5686
+
+	measure 'Opp WWCD' = CALCULATE([Total WWCD], REMOVEFILTERS(dim_teams), TREATAS(VALUES(dim_opponent_teams[team_id]), dim_teams[team_id]))
+		formatString: #,##0
+		lineageTag: 8ad9ef53-72c1-4044-aee4-cd79e6b68ae6
+
+	measure 'Opp Finish Points' = CALCULATE([Total Finish Points], REMOVEFILTERS(dim_teams), TREATAS(VALUES(dim_opponent_teams[team_id]), dim_teams[team_id]))
+		formatString: #,##0
+		lineageTag: 815cf382-d500-4812-b7b6-d3ea44e69114
+
+	measure 'Opp Avg Damage' = CALCULATE([Avg Damage Per Match], REMOVEFILTERS(dim_teams), TREATAS(VALUES(dim_opponent_teams[team_id]), dim_teams[team_id]))
+		formatString: #,##0.0
+		lineageTag: cdb9c7f9-38b9-46e1-9214-4453735911e5
+
+	measure 'Opp Finishes Per Match' = CALCULATE([Finishes Per Match], REMOVEFILTERS(dim_teams), TREATAS(VALUES(dim_opponent_teams[team_id]), dim_teams[team_id]))
+		formatString: 0.00
+		lineageTag: b2f8daae-bbc0-4ba4-8993-48801af40c8e
+
+	measure 'Opp Prize Label' =
+			VAR p = CALCULATE([Total Prize Won INR], REMOVEFILTERS(dim_teams), TREATAS(VALUES(dim_opponent_teams[team_id]), dim_teams[team_id]))
+			RETURN IF(p >= 10000000, "₹" & FORMAT(p / 10000000, "0.00") & " Cr", IF(p >= 100000, "₹" & FORMAT(p / 100000, "0.0") & "L", "₹" & FORMAT(p, "#,##0")))
+		lineageTag: eaeb0ae9-27e2-4080-aaf4-65bcd1dcaf04
+
+	measure 'Opp Player Finishes Per Match' = CALCULATE([Finishes Per Match], REMOVEFILTERS(dim_teams), REMOVEFILTERS(dim_players), TREATAS(VALUES(dim_opponent_players[player_id]), dim_players[player_id]))
+		formatString: 0.00
+		lineageTag: 27f0c83f-52cc-4dec-9371-95428d0b9ac5
+
+	measure 'Duel Value A' =
+			VAR m = SELECTEDVALUE(dim_duel_metric[metric_id])
+			RETURN SWITCH(m, "KIE", [KIE Decayed Global Points], "WWCD", [Total WWCD], "FIN", [Total Finish Points], "DMG", [Avg Damage Per Match], "FPM", [Finishes Per Match])
+		formatString: #,##0.##
+		lineageTag: d897ebbd-39a3-4802-b28b-67e6a2c2df77
+
+	measure 'Duel Value B' =
+			VAR m = SELECTEDVALUE(dim_duel_metric[metric_id])
+			RETURN SWITCH(m, "KIE", [Opp KIE Points], "WWCD", [Opp WWCD], "FIN", [Opp Finish Points], "DMG", [Opp Avg Damage], "FPM", [Opp Finishes Per Match])
+		formatString: #,##0.##
+		lineageTag: 6e621d2d-196c-4c3a-94d0-45631c833c78
+
+	measure 'H2H Diverging Bar SVG' =
+			VAR a = COALESCE([Duel Value A], 0)
+			VAR b = COALESCE([Duel Value B], 0)
+			VAR tot = MAX(a + b, 0.01)
+			VAR wA = INT(DIVIDE(a, tot, 0.5) * 84)
+			VAR wB = INT(DIVIDE(b, tot, 0.5) * 84)
+			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='176' height='16'><rect x='0' y='4' width='85' height='8' rx='3' fill='%231E293B'/><rect x='91' y='4' width='85' height='8' rx='3' fill='%231E293B'/><rect x='" & (85 - wA) & "' y='4' width='" & wA & "' height='8' rx='3' fill='%23E11D48'/><rect x='91' y='4' width='" & wB & "' height='8' rx='3' fill='%232563EB'/></svg>"
+		dataCategory: ImageUrl
+		lineageTag: ac584e58-2070-4fb1-9dde-1271ed7152c8
+
+	column Value
+		isHidden
+		lineageTag: 5b223502-5f7d-41f9-b1ea-55538ddcd72f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition __Measures = calculated
+		mode: import
+		source = {1}

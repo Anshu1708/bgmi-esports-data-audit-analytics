@@ -1,0 +1,51 @@
+table dim_audit_ledger
+	lineageTag: fac0f706-d31b-4158-be45-95d2eb02d27f
+
+	column audit_id
+		dataType: string
+		lineageTag: 22f4a9f6-0e98-424b-91f1-e54c50b9ea85
+		summarizeBy: none
+		sourceColumn: audit_id
+
+	column audit_check
+		dataType: string
+		sortByColumn: sort_order
+		lineageTag: 9f39abfa-ea71-455a-b838-b32078207c73
+		summarizeBy: none
+		sourceColumn: audit_check
+
+	column records_fixed
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b52d4549-3676-455a-aaa9-2de0f8662556
+		summarizeBy: sum
+		sourceColumn: records_fixed
+
+	column sample_normalized
+		dataType: string
+		lineageTag: 47d4fc84-1073-47ca-bce8-ffa806326c56
+		summarizeBy: none
+		sourceColumn: sample_normalized
+
+	column severity
+		dataType: string
+		lineageTag: 5280a1ee-2708-4640-afbe-bff755ac9cb4
+		summarizeBy: none
+		sourceColumn: severity
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cd84781-7e5b-4dda-83ed-ca9f82905a98
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_audit_ledger = m
+		mode: import
+		source =
+				let
+					S = Csv.Document(File.Contents(MediaFolderPath & "\dim_audit_ledger.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H = Table.PromoteHeaders(S, [PromoteAllScalars=true]),
+					T = Table.TransformColumnTypes(H,{{"audit_id", type text}, {"audit_check", type text}, {"records_fixed", Int64.Type}, {"sample_normalized", type text}, {"severity", type text}, {"sort_order", Int64.Type}})
+				in
+					T

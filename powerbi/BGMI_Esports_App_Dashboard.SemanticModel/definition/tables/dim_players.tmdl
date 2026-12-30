@@ -1,0 +1,88 @@
+table dim_players
+	lineageTag: 0e176c63-20a5-4495-9545-ffe83ac044a9
+
+	column player_id
+		dataType: string
+		lineageTag: b069404b-83b4-4247-9082-008c41746066
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column player_ign
+		dataType: string
+		lineageTag: aaeb6a49-fd19-437a-a4fe-11896afd5a31
+		summarizeBy: none
+		sourceColumn: player_ign
+
+	column team_id
+		dataType: string
+		lineageTag: e2b5befe-68ff-44b0-9a1d-828ad8581916
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column role
+		dataType: string
+		lineageTag: 714f466d-c606-46a7-9ad5-40dfe4e6c8a4
+		summarizeBy: none
+		sourceColumn: role
+
+	column is_rising_star
+		dataType: int64
+		formatString: 0
+		lineageTag: c3770868-f3a6-4711-8da6-3d2ec850f909
+		summarizeBy: none
+		sourceColumn: is_rising_star
+
+	column display_ign
+		dataType: string
+		lineageTag: 456e3720-dcfc-4620-857a-ee33a33aa843
+		summarizeBy: none
+		sourceColumn: display_ign
+
+	column real_name
+		dataType: string
+		lineageTag: dd2285ab-a260-4131-bb67-d7cce08a4534
+		summarizeBy: none
+		sourceColumn: real_name
+
+	column is_team_star
+		dataType: int64
+		formatString: 0
+		lineageTag: 880bab9d-f204-47a2-a165-365d96825467
+		summarizeBy: none
+		sourceColumn: is_team_star
+
+	column has_real_photo
+		dataType: int64
+		formatString: 0
+		lineageTag: c45e49cf-b40b-476c-963b-61bc1b05b738
+		summarizeBy: none
+		sourceColumn: has_real_photo
+
+	column avatar_data_url
+		dataType: string
+		dataCategory: ImageUrl
+		lineageTag: 76b22eca-e1a9-4410-95ae-eb3d77b9d5f5
+		summarizeBy: none
+		sourceColumn: avatar_data_url
+
+	column hero_data_url
+		dataType: string
+		dataCategory: ImageUrl
+		lineageTag: 6a12302e-aa3a-4255-bc7a-6ebc5f980c34
+		summarizeBy: none
+		sourceColumn: hero_data_url
+
+	partition dim_players = m
+		mode: import
+		source =
+				let
+					Base = Csv.Document(File.Contents(DataFolderPath & "\dim_players.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H1 = Table.PromoteHeaders(Base, [PromoteAllScalars=true]),
+					T1 = Table.TransformColumnTypes(H1,{{"player_id", type text}, {"player_ign", type text}, {"team_id", type text}, {"role", type text}, {"is_rising_star", Int64.Type}}),
+					Med = Csv.Document(File.Contents(MediaFolderPath & "\player_media.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					H2 = Table.PromoteHeaders(Med, [PromoteAllScalars=true]),
+					T2 = Table.TransformColumnTypes(H2,{{"player_id", type text}, {"display_ign", type text}, {"real_name", type text}, {"is_team_star", Int64.Type}, {"has_real_photo", Int64.Type}, {"avatar_data_url", type text}, {"hero_data_url", type text}}),
+					J = Table.NestedJoin(T1, {"player_id"}, T2, {"player_id"}, "M", JoinKind.LeftOuter),
+					Ex = Table.ExpandTableColumn(J, "M", {"display_ign", "real_name", "is_team_star", "has_real_photo", "avatar_data_url", "hero_data_url"})
+				in
+					Ex
